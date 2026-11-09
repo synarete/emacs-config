@@ -8,7 +8,8 @@
 (size-indication-mode)
 
 ;; Hide the tool bar
-(tool-bar-mode 0)
+(when (fboundp 'tool-bar-mode)
+  (tool-bar-mode 0))
 
 ;; Hide the menu bar
 (menu-bar-mode 0)
@@ -29,7 +30,8 @@
  '(italic ((t (:slant normal)))))
 
 ;; Hide the scroll bar
-(scroll-bar-mode 0)
+(when (fboundp 'scroll-bar-mode)
+  (scroll-bar-mode 0))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
