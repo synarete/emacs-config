@@ -27,7 +27,9 @@
  ;; Keep syntax highlighting in highlighted text (e.g. current line)
  '(highlight ((t (:foreground unspecified))))
  ;; Avoid italic fonts across all faces which inherit `italic'
- '(italic ((t (:slant normal)))))
+ '(italic ((t (:slant normal))))
+ ;; Plain gray cursor, regardless of theme
+ '(cursor ((t (:background "gray")))))
 
 ;; Hide the scroll bar
 (when (fboundp 'scroll-bar-mode)
@@ -78,30 +80,3 @@
   (display-time-default-load-average nil)
   :config
   (display-time-mode 1))
-
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Cursor settings
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(defun my-update-cursor-style (&rest _)
-  "Update cursor background color based on `overwrite-mode'.
-The `cursor' face is global while `overwrite-mode' is buffer-local, so
-this also runs whenever the selected window or its buffer changes."
-  (let ((color (if overwrite-mode "red" "gray")))
-    ;; Avoid needless face changes, which force a full redisplay
-    (unless (equal (face-background 'cursor) color)
-      (set-face-attribute 'cursor nil :background color))))
-
-;; Update cursor color when toggling overwrite-mode on or off
-(add-hook 'overwrite-mode-hook #'my-update-cursor-style)
-
-;; Update cursor color when switching to a buffer with a different state
-(add-hook 'window-selection-change-functions #'my-update-cursor-style)
-(add-hook 'window-buffer-change-functions #'my-update-cursor-style)
-
-;; Re-apply cursor color whenever a theme is enabled
-(add-hook 'enable-theme-functions #'my-update-cursor-style)
-
-;; Initial state setup
-(my-update-cursor-style)

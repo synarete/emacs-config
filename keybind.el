@@ -29,6 +29,11 @@ Unlike a bare `kill-emacs', this still runs `kill-emacs-query-functions'."
   (interactive)
   (save-buffers-kill-emacs t))
 
+;; Never toggle overwrite-mode by accident; ask if invoked via M-x
+(global-unset-key (kbd "<insert>"))
+(global-unset-key (kbd "<insertchar>"))
+(put 'overwrite-mode 'disabled t)
+
 ;; Define key mappings (listed by `M-x describe-personal-keybindings')
 (bind-keys
  ("C-o"         . find-file)
