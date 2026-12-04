@@ -4,7 +4,7 @@
   "Forcefully inject margins into the live window showing BUF."
   (run-with-timer 0.05 nil
                   (lambda (b)
-                    (when-let ((win (get-buffer-window b)))
+                    (when-let* ((win (get-buffer-window b)))
                       (set-window-margins win 2 2)))
                   buf))
 

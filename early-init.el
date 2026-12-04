@@ -14,6 +14,3 @@
 
 ;; Full-screen by default (also for emacsclient frames)
 (add-to-list 'default-frame-alist '(fullscreen . fullboth))
-
-;; One less file to load at startup
-(setq site-run-file nil)
