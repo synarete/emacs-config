@@ -39,6 +39,10 @@ is what `eglot-confirm-server-edits' matches against."
    '(:documentHighlightProvider
      :documentOnTypeFormattingProvider
      :inlayHintProvider))
+  ;; Flat semantic highlighting: use token types only. Modifiers would
+  ;; recolor e.g. `const char *' params (clangd: readonly -> constant face)
+  ;; and declarations (-> function-name face).
+  (eglot-semantic-token-modifiers '("deprecated"))
 
   :config
   (advice-add 'eglot-rename :before #'my-eglot-rename-prefill)

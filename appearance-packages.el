@@ -59,6 +59,12 @@
 
 (use-package doom-themes
   :ensure t
+
+  :init
+  ;; Keep syntax clean and flat—no distracting italics or heavy bold everywhere
+  (setq doom-themes-enable-bold nil
+        doom-themes-enable-italic nil)
+
   :config
   (load-theme 'doom-opera t)
 
@@ -68,9 +74,26 @@
   ;; Custom face overrides
   (custom-set-faces
    ;; Background & Highlights
-   '(default ((t (:background "#131517"))))
-   '(trailing-whitespace ((t (:background "#212123"))))
-   '(hl-line ((t (:background "#2d3335"))))
+   '(default ((t (:background "#131517" :foreground "#d8dad3"))))
+   '(trailing-whitespace ((t (:background "#362022"))))
+   '(hl-line ((t (:background "#24292b"))))
+   '(region ((t (:background "#2b3a4a"))))
+
+   ;; Flat syntax: color only keywords, types, constants, strings, comments
+   ;; and function definitions; everything else uses the default foreground.
+   ;; Theme face attributes merge, so clear them with `unspecified' rather
+   ;; than `:inherit default' (an explicit theme :foreground would win).
+   '(font-lock-function-name-face ((t (:foreground "#eceee8"))))
+   '(font-lock-function-call-face
+     ((t (:foreground unspecified :slant normal :inherit unspecified))))
+   '(font-lock-variable-name-face ((t (:foreground unspecified))))
+   '(font-lock-variable-use-face ((t (:foreground unspecified))))
+   '(font-lock-property-name-face
+     ((t (:foreground unspecified :weight normal))))
+   '(font-lock-property-use-face ((t (:foreground unspecified))))
+   '(font-lock-operator-face ((t (:foreground unspecified))))
+   '(font-lock-punctuation-face ((t (:foreground unspecified))))
+   '(font-lock-number-face ((t (:foreground unspecified))))
 
    ;; Line Numbers
    '(line-number ((t (:foreground "#4a4a4a"))))

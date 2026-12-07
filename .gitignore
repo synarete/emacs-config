@@ -22,10 +22,7 @@
 # Custom variables local file
 /custom.el
 /private.el
-
-# GNUS
-/*.gpg
-/network-security.data
+/places.eld
 
 # LLM
 /.scratch
