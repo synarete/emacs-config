@@ -94,6 +94,12 @@
    '(font-lock-operator-face ((t (:foreground unspecified))))
    '(font-lock-punctuation-face ((t (:foreground unspecified))))
    '(font-lock-number-face ((t (:foreground unspecified))))
+   ;; Preprocessor (#include, #define, and macros via clangd semantic
+   ;; tokens) in blue-gray; doom-opera paints it the same blue as keywords.
+   '(font-lock-preprocessor-face
+     ((t (:foreground "#8d99a8" :weight normal :inherit unspecified))))
+   '(font-lock-preprocessor-char-face
+     ((t (:foreground "#8d99a8" :weight normal :inherit unspecified))))
 
    ;; Line Numbers
    '(line-number ((t (:foreground "#4a4a4a"))))
