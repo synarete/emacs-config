@@ -40,7 +40,10 @@
 
   :config
   ;; Mail directory & sync execution
-  (setq mu4e-get-mail-command "offlineimap"
+  ;; Sync with mbsync (isync), see ~/.mbsyncrc; mbsync encodes the UID in
+  ;; file names, so moved messages must be renamed to avoid UID clashes
+  (setq mu4e-get-mail-command "mbsync -a"
+        mu4e-change-filenames-when-moving t
         mu4e-update-interval nil)
 
   ;; Sending mail via msmtp
@@ -49,11 +52,11 @@
         mail-specify-envelope-from t
         mail-envelope-from 'header)
 
-  ;; Gmail folder mappings (offlineimap uses '.' as folder separator)
-  (setq mu4e-drafts-folder "/[Gmail].Drafts"
-        mu4e-sent-folder   "/[Gmail].Sent Mail"
-        mu4e-trash-folder  "/[Gmail].Trash"
-        mu4e-refile-folder "/[Gmail].All Mail")
+  ;; Gmail folder mappings (mbsync 'SubFolders Verbatim' keeps '/')
+  (setq mu4e-drafts-folder "/[Gmail]/Drafts"
+        mu4e-sent-folder   "/[Gmail]/Sent Mail"
+        mu4e-trash-folder  "/[Gmail]/Trash"
+        mu4e-refile-folder "/[Gmail]/All Mail")
 
   ;; Gmail workflow & marking behavior
   (setq mu4e-trash-without-flag t
