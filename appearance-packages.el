@@ -94,13 +94,15 @@
    '(font-lock-operator-face ((t (:foreground unspecified))))
    '(font-lock-punctuation-face ((t (:foreground unspecified))))
    '(font-lock-number-face ((t (:foreground unspecified))))
-   ;; Preprocessor (#include, #define, and macros via clangd semantic
-   ;; tokens) in gray with a faint green tint; doom-opera paints it the
-   ;; same blue as keywords.
+   ;; Preprocessor directives (#include, #define, #if) in a slightly
+   ;; muted keyword blue; macro names (clangd semantic tokens, via
+   ;; `eglot-semantic-macro') in muted clay.
    '(font-lock-preprocessor-face
-     ((t (:foreground "#959c97" :weight normal :inherit unspecified))))
+     ((t (:foreground "#7f97b2" :weight normal :inherit unspecified))))
    '(font-lock-preprocessor-char-face
-     ((t (:foreground "#959c97" :weight normal :inherit unspecified))))
+     ((t (:foreground "#7f97b2" :weight normal :inherit unspecified))))
+   '(eglot-semantic-macro
+     ((t (:foreground "#b39a8c" :weight normal :inherit unspecified))))
 
    ;; Line Numbers
    '(line-number ((t (:foreground "#4a4a4a"))))
