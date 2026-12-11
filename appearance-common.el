@@ -42,14 +42,35 @@
 
 ;; Private font settings
 (defconst my-font-list
-  '("IBM Plex Mono-14" "Source Code Pro-13" "Monospace-12"))
+  '("IBM Plex Mono" "Source Code Pro" "Monospace")
+  "Preferred font families, in order of preference.")
 
-(defun my-select-font ()
-  "Return the first font in `my-font-list' available on this system."
-  (seq-find
-   (lambda (name)
-     (ignore-errors (find-font (font-spec :name name))))
-   my-font-list))
+(defconst my-font-large-display-mm 400
+  "Minimal physical monitor width (mm) considered a large display.")
+
+(defun my-font-size (&optional frame)
+  "Return font size for FRAME, based on its monitor's physical width."
+  (let ((mm-width (car (alist-get 'mm-size
+                                  (frame-monitor-attributes frame)))))
+    (if (and mm-width (>= mm-width my-font-large-display-mm)) 14 12)))
+
+(defun my-select-font (&optional frame)
+  "Return the first font in `my-font-list' available for FRAME, sized."
+  (let ((size (my-font-size frame)))
+    (seq-some
+     (lambda (family)
+       (let ((name (format "%s-%d" family size)))
+         (and (ignore-errors (find-font (font-spec :name name) frame))
+              name)))
+     my-font-list)))
+
+(defun my-apply-font (&optional frame)
+  "Set font of FRAME (default: selected) according to its monitor size."
+  (let ((frame (or frame (selected-frame))))
+    (when (display-graphic-p frame)
+      (when-let* ((font-name (my-select-font frame)))
+        (set-frame-parameter frame 'font font-name)
+        (setf (alist-get 'font default-frame-alist) font-name)))))
 
 ;; Frame configuration
 (use-package frame
@@ -62,9 +83,10 @@
   ;; Add internal border padding inside frames
   (add-to-list 'default-frame-alist '(internal-border-width . 4))
 
-  ;; Apply first available font dynamically
-  (when-let* ((font-name (my-select-font)))
-    (add-to-list 'default-frame-alist `(font . ,font-name))))
+  ;; Apply first available font, sized by monitor; also for new frames
+  ;; (e.g. emacsclient frames created by a daemon)
+  (my-apply-font)
+  (add-hook 'after-make-frame-functions #'my-apply-font))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
