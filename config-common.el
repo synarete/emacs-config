@@ -83,6 +83,12 @@
 (setopt window-divider-default-right-width 1)
 (window-divider-mode 1)
 
+;; Draw the window border column as blank in terminal mode
+(set-display-table-slot
+ (or standard-display-table
+     (setq standard-display-table (make-display-table)))
+ 'vertical-border (make-glyph-code ?\s))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Built-in Package Configurations
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

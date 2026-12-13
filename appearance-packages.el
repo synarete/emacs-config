@@ -108,8 +108,9 @@
    '(line-number ((t (:foreground "#4a4a4a"))))
    '(line-number-current-line ((t (:foreground "#879a87" :weight bold))))
 
-   ;; Vertical Split Divider
-   '(vertical-border ((t (:background "#0a0e14" :foreground "#0a0e14"))))
+   ;; Vertical Split Divider (TTY only): same as default background,
+   ;; so the one-column gap between windows is invisible
+   '(vertical-border ((t (:background "#131517" :foreground "#131517"))))
 
    ;; Mode-line Box & Contrast
    '(mode-line
