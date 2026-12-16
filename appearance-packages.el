@@ -96,13 +96,13 @@
    '(font-lock-number-face ((t (:foreground unspecified))))
    ;; Preprocessor directives (#include, #define, #if) in a slightly
    ;; muted keyword blue; macro names (clangd semantic tokens, via
-   ;; `eglot-semantic-macro') in muted clay.
+   ;; `eglot-semantic-macro') in soft ivory.
    '(font-lock-preprocessor-face
      ((t (:foreground "#7f97b2" :weight normal :inherit unspecified))))
    '(font-lock-preprocessor-char-face
      ((t (:foreground "#7f97b2" :weight normal :inherit unspecified))))
    '(eglot-semantic-macro
-     ((t (:foreground "#b39a8c" :weight normal :inherit unspecified))))
+     ((t (:foreground "#cfc8b2" :weight normal :inherit unspecified))))
 
    ;; Line Numbers
    '(line-number ((t (:foreground "#4a4a4a"))))
