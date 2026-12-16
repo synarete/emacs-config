@@ -135,7 +135,7 @@
 (use-package windmove
   :ensure nil
   :custom
-  (windmove-wrap-around t)
+  (windmove-wrap-around nil)
   :config
   (windmove-default-keybindings 'meta))
 
